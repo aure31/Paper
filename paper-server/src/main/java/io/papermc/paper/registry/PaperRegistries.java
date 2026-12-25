@@ -173,7 +173,8 @@ public final class PaperRegistries {
             start(Registries.DIALOG, RegistryKey.DIALOG).craft(Dialog.class, PaperDialog::new, true).writable(PaperDialogRegistryEntry::new, PaperDialogRegistryEntry.PaperBuilder::new),
             start(Registries.WORLD_CLOCK, RegistryKey.WORLD_CLOCK).craft(WorldClock.class, PaperWorldClock::new).writable(PaperWorldClockRegistryEntry::new, PaperWorldClockRegistryEntry.PaperBuilder::new),
             start(Registries.TIMELINE, RegistryKey.TIMELINE).craft(Timeline.class, PaperTimeline::new).writable(PaperTimelineRegistryEntry::new, PaperTimelineRegistryEntry.PaperBuilder::new),
-            start(Registries.TEST_INSTANCE,RegistryKey.TEST_INSTANCE).craft(GameTestInstance.class, PaperGameTestInstance::new).writable(PaperGameTestInstanceRegistryEntry.PaperBuilder::new),
+            start(Registries.TEST_INSTANCE, RegistryKey.TEST_INSTANCE).craft(GameTestInstance.class, PaperGameTestInstance::new).writable(PaperGameTestInstanceRegistryEntry::new, PaperGameTestInstanceRegistryEntry.PaperBuilder::new),
+            start(Registries.TEST_ENVIRONMENT, RegistryKey.TEST_ENVIRONMENT).craft(GameTestEnvironment.class, PaperGameTestEnvironment::new).build(),
 
             // api-only
             start(Registries.ENTITY_TYPE, RegistryKey.ENTITY_TYPE).apiOnly(PaperSimpleRegistry::entityType),

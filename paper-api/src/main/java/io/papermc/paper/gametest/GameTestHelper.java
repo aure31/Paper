@@ -11,10 +11,17 @@ import org.bukkit.block.BlockType;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Entity;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.ApiStatus;
+import org.jspecify.annotations.NullMarked;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.logging.Logger;
 
+/**
+ * Helper for interacting with a running game test.
+ */
+@NullMarked
+@ApiStatus.NonExtendable
 public interface GameTestHelper {
 
     World world();
@@ -43,13 +50,11 @@ public interface GameTestHelper {
 
     void hookLogger(Logger logger);
 
-    // ASSERT METHODS
-
     void fail(String message);
 
-    void assertTrue(final boolean condition, final Component errorMessage);
+    void assertTrue(boolean condition, Component errorMessage);
 
-    void assertTrue(final boolean condition, final String errorMessage);
+    void assertTrue(boolean condition, String errorMessage);
 
     RuntimeException assertionException(String message);
 
@@ -57,19 +62,9 @@ public interface GameTestHelper {
 
     void assertBlockData(Vector blockPosition, BlockData expected);
 
-    <T extends BlockData> void assertBlockData(
-        Vector blockPosition,
-        Class<T> type,
-        Predicate<T> test,
-        Component errorMessage
-    );
+    <T extends BlockData> void assertBlockData(Vector blockPosition, Class<T> type, Predicate<T> test, Component errorMessage);
 
-    <T extends BlockData, G> void assertBlockProperty(
-        Vector blockPosition,
-        Class<T> type,
-        Function<T, G> getter,
-        G expected
-    );
+    <T extends BlockData, G> void assertBlockProperty(Vector blockPosition, Class<T> type, Function<T, G> getter, G expected);
 
     void assertBlockType(Vector pos, BlockType expected);
 
