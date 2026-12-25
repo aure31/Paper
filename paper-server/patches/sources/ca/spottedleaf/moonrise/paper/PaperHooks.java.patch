@@ -204,12 +204,12 @@
 +
 +    @Override
 +    public long configAutoSaveInterval(final ServerLevel world) {
-+        return world.paperConfig().chunks.autoSaveInterval.value();
++        return world.paperConfig().chunks.autoSaveInterval;
 +    }
 +
 +    @Override
 +    public int configMaxAutoSavePerTick(final ServerLevel world) {
-+        return world.paperConfig().chunks.maxAutoSaveChunksPerTick;
++        return world.paperConfig().chunks.autoSaveInterval > 0 ? world.paperConfig().chunks.maxAutoSaveChunksPerTick : 0;
 +    }
 +
 +    @Override
