@@ -2,7 +2,9 @@ package io.papermc.paper.registry.data;
 
 import io.papermc.paper.gametest.GameTestEnvironment;
 import io.papermc.paper.gametest.GameTestHelper;
+import io.papermc.paper.gametest.GameTestInstance;
 import io.papermc.paper.registry.data.gametest.GameTestInstanceRegistryEntry;
+import io.papermc.paper.registry.data.util.Conversions;
 import org.bukkit.Rotation;
 import org.bukkit.structure.Structure;
 import org.checkerframework.checker.index.qual.NonNegative;
@@ -14,16 +16,29 @@ import java.util.function.Consumer;
 
 @NullMarked
 public class PaperGameTestInstanceRegistryEntry implements GameTestInstanceRegistryEntry {
-    protected Type type;
+    protected GameTestInstance.Type type;
     protected GameTestEnvironment environment;
     protected Structure structure;
     protected OptionalInt maxTicks = OptionalInt.empty();
     protected OptionalInt setupTicks = OptionalInt.empty();
     protected boolean required = true;
 
+    protected final Conversions conversions;
+
+    public PaperGameTestInstanceRegistryEntry(
+        final Conversions conversions,
+        final net.minecraft.gametest.framework.@Nullable GameTestInstance internal
+        ) {
+        this.conversions = conversions;
+        if (internal == null) return;
+
+        this.type = conversions.convert(internal.batch())net.minecraft.gametest.framework.GameTestInstance.DIRECT_CODEC;
+        this.environment = environment;
+        this.structure = structure;
+    }
 
     @Override
-    public Type type() {
+    public GameTestInstance.Type type() {
         return type;
     }
 

@@ -4,7 +4,6 @@ import io.papermc.paper.gametest.GameTestEnvironment;
 import io.papermc.paper.gametest.GameTestInstance;
 import io.papermc.paper.gametest.GameTestHelper;
 import io.papermc.paper.registry.RegistryBuilder;
-import io.papermc.paper.registry.data.PigVariantRegistryEntry;
 import org.bukkit.Rotation;
 import org.bukkit.structure.Structure;
 import org.checkerframework.checker.index.qual.NonNegative;
